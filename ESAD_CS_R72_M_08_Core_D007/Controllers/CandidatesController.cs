@@ -28,7 +28,7 @@ namespace ESAD_CS_R72_M_08_Core_D007.Controllers
             });
         }
 
-
+        // POST : /Candidates/Create
         [HttpPost]
         public async Task<IActionResult> Create(CandidateVM cvm)
         {
@@ -46,7 +46,7 @@ namespace ESAD_CS_R72_M_08_Core_D007.Controllers
                 
             };
 
-            if (cvm?.SkillIds?.Count > 1)
+            if (cvm?.SkillIds?.Count > 0)
             {
                 foreach (int i in cvm.SkillIds)
                 {

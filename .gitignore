@@ -2,6 +2,6 @@
 **/bin/
 **/obj/
 
-wwwroot/lib/
-
+wwwroot/lib
+wwwroot/Images
 Dependencies/

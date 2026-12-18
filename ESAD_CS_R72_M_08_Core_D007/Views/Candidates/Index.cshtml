@@ -27,14 +27,18 @@
                         <td>@Html.DisplayFor(x => c.Phone)</td>
                         <td>
                         @{
-                                if (c.CandidateSkills.Count > 0)
+                            if (c.CandidateSkills.Count > 0)
+                            {
+                                foreach (var s in c.CandidateSkills)
                                 {
-                                    foreach (var s in c.CandidateSkills)
-                                    {
-                                        <span>@s?.Skill?.SkillName,</span>
-                                    }
+                                    <span>@s?.Skill?.SkillName, </span>
                                 }
                             }
+                            else
+                            {
+                                <span>No Skill Found</span>
+                            }
+                        }
                         </td>
 
                         <td>
