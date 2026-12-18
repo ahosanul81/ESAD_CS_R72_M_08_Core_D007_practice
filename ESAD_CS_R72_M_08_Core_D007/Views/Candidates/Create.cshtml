@@ -3,7 +3,14 @@
     <div class="col-8 mx-auto">
         <h3>Add a New Candidate</h3>
 
-        <form class="form-check form-control">
+        <form 
+            asp-action="Create" 
+            asp-controller="Candidates" 
+            method="post"
+            enctype="multipart/form-data" 
+            class="form-check form-control border border-1 border-success"
+        >
+
             <div class="row mb-3">
                 <label class="form-label col-4">@Html.DisplayNameFor(x => x.CandidateName)</label>
                 <div class="col-8">
@@ -28,7 +35,10 @@
             <div class="row mb-3">
                 <label class="form-label col-4">@Html.DisplayNameFor(x => x.Fresher)</label>
                 <div class="col-8">
-                    <input asp-for="Fresher" class="form-control" />
+                    <div class="ms-4">
+                        <input asp-for="Fresher" class="form-check-input" type="checkbox" />
+                        <span>Yes</span>
+                    </div>
                     <span asp-validation-for="Fresher" class="text-danger"></span>
                 </div>
             </div>
@@ -39,13 +49,28 @@
                     <span asp-validation-for="ImageFile" class="text-danger"></span>
                 </div>
             </div>
-            <div class="row mb-3">
-                <label class="form-label col-4">@Html.DisplayNameFor(x => x.SkillList)</label>
-                <div class="col-8">
-                    <input asp-for="SkillList" class="form-control"  />
-                    <span asp-validation-for="SkillList" class="text-danger"></span>
-                </div>
-            </div>
+
+            @{
+                if (Model?.SkillList?.Count > 0)
+                {
+                    <div class="row mb-3">
+                        <label class="form-label col-4">Skill List</label>
+                        <div class="col-8 d-flex align-items-center gap-3 flex-wrap">
+                            @foreach (Skill s in Model.SkillList)
+                            {
+                                <div class="d-flex align-items-center gap-1">
+                                    <input name="SkillIds" class="form-check" value="@s.SkillId" type="checkbox" />
+                                    <span>@s.SkillName</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+       
+            <button type="submit" class="btn btn-success">Submit</button>
         </form>
     </div>
 </div>
+
+

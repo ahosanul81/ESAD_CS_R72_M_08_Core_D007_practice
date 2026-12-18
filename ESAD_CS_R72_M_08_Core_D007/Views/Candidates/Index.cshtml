@@ -1,9 +1,48 @@
-﻿
+﻿@model IEnumerable<Candidate>
 <div class="d-flex justify-content-between">
     <h3>Candidate List</h3>
     <a class="btn btn-success" asp-action="Create" asp-controller="Candidates">Add New</a>
 </div>
-<div class="row">
+<div class="row mt-4">
     <div class="col">
+        <table class="table table-bordered table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(x => x.CandidateName)</th>
+                    <th>@Html.DisplayNameFor(x => x.DateOfBirth)</th>
+                    <th>@Html.DisplayNameFor(x => x.Fresher)</th>
+                    <th>@Html.DisplayNameFor(x => x.Phone)</th>
+                    <th>@Html.DisplayNameFor(x => x.CandidateSkills)</th>
+                    <th>@Html.DisplayNameFor(x => x.Image)</th>
+                </tr>
+
+            </thead>
+            <tbody>
+                @foreach (Candidate c in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(x => c.CandidateName)</td>
+                        <td>@Html.DisplayFor(x => c.DateOfBirth)</td>
+                        <td>@Html.DisplayFor(x => c.Fresher)</td>
+                        <td>@Html.DisplayFor(x => c.Phone)</td>
+                        <td>
+                        @{
+                                if (c.CandidateSkills.Count > 0)
+                                {
+                                    foreach (var s in c.CandidateSkills)
+                                    {
+                                        <span>@s?.Skill?.SkillName,</span>
+                                    }
+                                }
+                            }
+                        </td>
+
+                        <td>
+                            <img src="@Url.Content(c.Image)" alt="Alternate Text"  width="45" height="45"/>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
 </div>

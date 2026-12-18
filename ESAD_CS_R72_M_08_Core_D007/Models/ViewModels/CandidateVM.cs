@@ -15,6 +15,10 @@ namespace ESAD_CS_R72_M_08_Core_D007.Models.ViewModels
         public string Image { get; set; } = string.Empty;
         public IFormFile? ImageFile { get; set; }
         public bool Fresher { get; set; }
-        public List<int>? SkillList { get; set; }
+
+
+
+        public List<Skill>? SkillList { get; set; } = new List<Skill>();
+        public List<int>? SkillIds { get; set; }
     }
 }
